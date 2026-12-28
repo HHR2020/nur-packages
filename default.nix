@@ -11,9 +11,13 @@ let
   callPackage = pkgs.newScope packages;
 in
 packages
-// {
+// rec {
   lib = import ./lib { inherit pkgs; };
-  modules = import ./nixosModules;
+  nixosModules = import ./nixosModules;
   overlays = import ./overlays;
-  hmModules = import ./homeModules;
+  homeModules = import ./homeModules;
+
+  # Keep existing NUR imports working.
+  modules = nixosModules;
+  hmModules = homeModules;
 }
