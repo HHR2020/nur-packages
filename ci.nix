@@ -44,6 +44,8 @@ let
 
 in
 rec {
+  updatePackages = attrNames (pkgs.lib.filterAttrs (_: p: isDerivation p) nurAttrs);
+
   buildPkgs = filter isBuildable nurPkgs;
   cachePkgs = filter isCacheable buildPkgs;
 
