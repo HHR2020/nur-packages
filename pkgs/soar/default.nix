@@ -10,16 +10,16 @@
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "soar";
-  version = "0.15.0";
+  version = "0.15.1";
 
   src = fetchFromGitHub {
     owner = "pkgforge";
     repo = "soar";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-5JPYsKMhdt+tgt1M8CfYPwhg5muDycLcVYel4GWVecI=";
+    hash = "sha256-tYHhL9cpyDQUlxvH0OSRi31fYYRvcgJFWLrGfMqOjuY=";
   };
 
-  cargoHash = "sha256-/wJjt6sR4rARJvc4DqVS76rn/hr1XWA+/3FlxxIOcTk=";
+  cargoHash = "sha256-TNcg7MuAmJvOT50M4VgOuI0ppAJwB7j4fMziRL/LftI=";
 
   nativeBuildInputs = [
     pkg-config
